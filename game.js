@@ -7,9 +7,9 @@ const CONFIG = {
     CANVAS_HEIGHT: 600,
     INITIAL_SNAKE_LENGTH: 3,
     SPEEDS: {
-        easy: 150,
-        medium: 100,
-        hard: 60
+        easy: 200,
+        medium: 133,
+        hard: 80
     },
     THEMES: {
         classic: {
@@ -195,8 +195,8 @@ class Food {
 
         do {
             position = {
-                x: Math.floor(Math.random() * CONFIG.GRID_WIDTH),
-                y: Math.floor(Math.random() * CONFIG.GRID_HEIGHT)
+                x: Math.floor(Math.random() * (CONFIG.GRID_WIDTH - 2)) + 1,
+                y: Math.floor(Math.random() * (CONFIG.GRID_HEIGHT - 2)) + 1
             };
             attempts++;
         } while (this.isPositionOnSnake(position, snake) && attempts < maxAttempts);
