@@ -1,0 +1,499 @@
+/* ===== 全局样式 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #333;
+}
+
+.game-container {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 30px;
+    max-width: 700px;
+    width: 100%;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== 游戏标题 ===== */
+.game-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.game-title {
+    font-size: 2.5rem;
+    color: #667eea;
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.game-subtitle {
+    font-size: 1rem;
+    color: #888;
+    font-weight: 300;
+}
+
+/* ===== 信息面板 ===== */
+.info-panel {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.info-item {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.info-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.info-label {
+    display: block;
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.info-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.info-value.highlight {
+    color: #667eea;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* ===== Canvas容器 ===== */
+.canvas-container {
+    position: relative;
+    margin: 0 auto 20px;
+    width: 600px;
+    height: 600px;
+    max-width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #1a1a1a;
+}
+
+/* ===== 游戏遮罩层 ===== */
+.game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    transition: opacity 0.3s;
+}
+
+.game-overlay.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.overlay-content {
+    text-align: center;
+    color: white;
+    animation: popIn 0.4s ease-out;
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.overlay-title {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
+}
+
+.overlay-score,
+.overlay-high-score {
+    font-size: 1.3rem;
+    margin: 10px 0;
+}
+
+.overlay-score span,
+.overlay-high-score span {
+    font-weight: bold;
+    color: #4CAF50;
+    font-size: 1.6rem;
+}
+
+.overlay-hint {
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-top: 15px;
+}
+
+.btn-restart {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-restart:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+}
+
+.btn-restart:active {
+    transform: scale(0.98);
+}
+
+/* ===== 控制面板 ===== */
+.control-panel {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.control-group {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.control-label {
+    display: block;
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-control {
+    flex: 1;
+    min-width: 80px;
+    padding: 10px 15px;
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+.btn-control:hover {
+    border-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn-control.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: transparent;
+}
+
+.btn-control.btn-action {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    color: white;
+    border-color: transparent;
+}
+
+.btn-control.btn-action:hover {
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+}
+
+.toggle-btn .toggle-off {
+    display: none;
+}
+
+.toggle-btn:not(.active) .toggle-on {
+    display: none;
+}
+
+.toggle-btn:not(.active) .toggle-off {
+    display: inline;
+}
+
+.toggle-btn:not(.active) {
+    background: #f44336;
+    color: white;
+    border-color: transparent;
+}
+
+/* ===== 游戏说明 ===== */
+.instructions {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.instructions-title {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.instructions-content {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.instruction-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.instruction-key {
+    background: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    color: #667eea;
+    border: 2px solid #667eea;
+    font-size: 0.9rem;
+}
+
+.instruction-text {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* ===== 成就系统 ===== */
+.achievements {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.achievements-title {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 10px;
+}
+
+.achievement-badge {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    border: 2px solid #e0e0e0;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.achievement-badge:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.achievement-badge.unlocked {
+    border-color: #4CAF50;
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+}
+
+.achievement-icon {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.achievement-badge:not(.unlocked) .achievement-icon {
+    filter: grayscale(100%);
+    opacity: 0.3;
+}
+
+.achievement-name {
+    font-size: 0.75rem;
+    color: #666;
+    font-weight: 600;
+}
+
+.achievement-badge.unlocked .achievement-name {
+    color: #4CAF50;
+}
+
+/* ===== 页脚 ===== */
+.game-footer {
+    text-align: center;
+    padding-top: 20px;
+    color: #888;
+    font-size: 0.85rem;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* ===== 主题样式 ===== */
+body.theme-classic #gameCanvas {
+    background: #1a1a1a;
+}
+
+body.theme-neon #gameCanvas {
+    background: #0a0a0a;
+}
+
+body.theme-dark #gameCanvas {
+    background: #1a1a2e;
+}
+
+/* ===== 响应式设计 ===== */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 20px;
+    }
+
+    .game-title {
+        font-size: 2rem;
+    }
+
+    .info-panel {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .canvas-container {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    .control-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .instructions-content {
+        flex-direction: column;
+    }
+
+    .achievements-grid {
+        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .game-title {
+        font-size: 1.5rem;
+    }
+
+    .info-value {
+        font-size: 1.2rem;
+    }
+
+    .btn-control {
+        font-size: 0.85rem;
+        padding: 8px 12px;
+    }
+
+    .overlay-title {
+        font-size: 2rem;
+    }
+}
+
+/* ===== 动画效果 ===== */
+@keyframes scoreIncrease {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+        color: #4CAF50;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.score-animation {
+    animation: scoreIncrease 0.3s ease-out;
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-10px);
+    }
+    75% {
+        transform: translateX(10px);
+    }
+}
+
+.shake-animation {
+    animation: shake 0.3s ease-out;
+}
